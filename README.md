@@ -109,3 +109,4 @@ Profiling and performance observations:
   * https://arxiv.org/abs/2304.05279
   * https://arxiv.org/abs/2502.11999
 * Port to golang https://github.com/orlp/foldhash
+* Perfect Network Resilience in Polynomial Time https://arxiv.org/abs/2602.03827
