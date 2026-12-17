@@ -6,7 +6,7 @@ import (
 	"math/rand/v2"
 	"net/netip"
 
-	"github.com/OneOfOne/xxhash"
+	"github.com/zeebo/xxh3"
 )
 
 type TopK struct {
@@ -193,7 +193,7 @@ func (t *TopK) addWithCount(add uint64, exists bool, data []byte, fingerprint ui
 }
 
 func (t *TopK) xxhash(data []byte) uint64 {
-	return xxhash.Checksum64S(data, t.seed)
+	return xxh3.HashSeed(data, t.seed)
 }
 
 func max(x, y uint64) uint64 {

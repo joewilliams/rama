@@ -6,7 +6,7 @@ import (
 	"math/rand/v2"
 	"net/netip"
 
-	"github.com/OneOfOne/xxhash"
+	"github.com/zeebo/xxh3"
 )
 
 const (
@@ -110,5 +110,5 @@ func (t *Table) generateTable() {
 }
 
 func (t *Table) xxhash(data []byte) uint64 {
-	return xxhash.Checksum64S(data, t.key)
+	return xxh3.HashSeed(data, t.key)
 }

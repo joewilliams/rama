@@ -42,18 +42,18 @@ func TestNew(t *testing.T) {
 		}
 	}
 
-	assert.Equal(t, 98, count0)
-	assert.Equal(t, 105, count1)
-	assert.Equal(t, 97, count2)
+	assert.Equal(t, 104, count0)
+	assert.Equal(t, 90, count1)
+	assert.Equal(t, 106, count2)
 
 	assert.Equal(t, len(table.table), count0+count1+count2)
 
 	want := map[string]string{
 		"192.0.2.1": "192.0.2.112",
-		"192.0.2.2": "192.0.2.113",
-		"192.0.2.3": "192.0.2.111",
-		"192.0.2.4": "192.0.2.112",
-		"192.0.2.5": "192.0.2.112",
+		"192.0.2.2": "192.0.2.112",
+		"192.0.2.3": "192.0.2.112",
+		"192.0.2.4": "192.0.2.111",
+		"192.0.2.5": "192.0.2.111",
 	}
 
 	for k, v := range want {
@@ -126,11 +126,11 @@ func TestDelete(t *testing.T) {
 	}
 
 	assert.Equal(t, 0, count0)
-	assert.Equal(t, 133, count1)
-	assert.Equal(t, 104, count2)
-	assert.Equal(t, 113, count3)
-	assert.Equal(t, 121, count4)
-	assert.Equal(t, 129, count5)
+	assert.Equal(t, 130, count1)
+	assert.Equal(t, 123, count2)
+	assert.Equal(t, 117, count3)
+	assert.Equal(t, 123, count4)
+	assert.Equal(t, 107, count5)
 
 	for k, v := range want {
 		//fmt.Printf("%v / %v\n", k, v)
@@ -187,10 +187,10 @@ func TestAdd(t *testing.T) {
 		}
 	}
 
-	assert.Equal(t, 73, count0)
-	assert.Equal(t, 80, count1)
-	assert.Equal(t, 71, count2)
-	assert.Equal(t, 76, count3)
+	assert.Equal(t, 74, count0)
+	assert.Equal(t, 83, count1)
+	assert.Equal(t, 77, count2)
+	assert.Equal(t, 66, count3)
 }
 
 func TestGetKeys(t *testing.T) {

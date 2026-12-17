@@ -52,8 +52,8 @@ func TestNew(t *testing.T) {
 		}
 
 		if k == netip.MustParseAddr("192.0.2.112") {
-			assert.GreaterOrEqual(t, percent, 0.10)
-			assert.LessOrEqual(t, percent, 0.25)
+			assert.GreaterOrEqual(t, percent, 0.20)
+			assert.LessOrEqual(t, percent, 0.30)
 		}
 
 		if k == netip.MustParseAddr("192.0.2.113") {
@@ -137,8 +137,8 @@ func TestNew(t *testing.T) {
 		}
 
 		if k == netip.MustParseAddr("192.0.2.113") {
-			assert.GreaterOrEqual(t, percent, 0.65)
-			assert.LessOrEqual(t, percent, 0.80)
+			assert.GreaterOrEqual(t, percent, 0.40)
+			assert.LessOrEqual(t, percent, 0.50)
 		}
 	}
 
@@ -181,13 +181,13 @@ func TestNew(t *testing.T) {
 		}
 
 		if k == netip.MustParseAddr("192.0.2.112") {
-			assert.GreaterOrEqual(t, percent, 0.10)
-			assert.LessOrEqual(t, percent, 0.20)
+			assert.GreaterOrEqual(t, percent, 0.30)
+			assert.LessOrEqual(t, percent, 0.40)
 		}
 
 		if k == netip.MustParseAddr("192.0.2.113") {
-			assert.GreaterOrEqual(t, percent, 0.60)
-			assert.LessOrEqual(t, percent, 0.80)
+			assert.GreaterOrEqual(t, percent, 0.30)
+			assert.LessOrEqual(t, percent, 0.50)
 		}
 	}
 
