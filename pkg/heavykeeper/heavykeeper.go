@@ -10,9 +10,9 @@ import (
 )
 
 type TopK struct {
-	k       uint32
+	k       uint64
 	width   uint64
-	depth   uint32
+	depth   uint64
 	decay   float64
 	seed    uint64
 	buckets [][]bucket
@@ -33,11 +33,11 @@ type node struct {
 
 type nodes []node
 
-func New(k uint32, width uint64, depth uint32, decay float64) TopK {
+func New(k uint64, width uint64, depth uint64, decay float64) TopK {
 	return NewWtihSeed(k, width, depth, decay, 0)
 }
 
-func NewWtihSeed(k uint32, width uint64, depth uint32, decay float64, seed uint64) TopK {
+func NewWtihSeed(k uint64, width uint64, depth uint64, decay float64, seed uint64) TopK {
 	if seed == 0 {
 		seed = rand.Uint64()
 	}
@@ -156,13 +156,13 @@ func (t *TopK) AddBytes(data []byte) {
 }
 
 func (t *TopK) addWithCount(add uint64, exists bool, data []byte, fingerprint uint64) uint64 {
-	bI := make([]byte, 4)
+	bI := make([]byte, 8)
 	min := t.minHeap.min()
 	var maxCount uint64
 	dataX := make([]byte, 0, 20) // 16+4 enough for v6 addr + bI
 
-	for i := uint32(0); i < t.depth; i++ {
-		binary.LittleEndian.PutUint32(bI, i)
+	for i := uint64(0); i < t.depth; i++ {
+		binary.LittleEndian.PutUint64(bI, i)
 
 		dataX = append(dataX, data...)
 		dataX = append(dataX, bI...)

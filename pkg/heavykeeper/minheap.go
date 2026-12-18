@@ -9,17 +9,17 @@ import (
 
 type Heap struct {
 	nodes nodes
-	k     uint32
+	k     uint64
 }
 
-func newHeap(k uint32) Heap {
+func newHeap(k uint64) Heap {
 	h := nodes{}
 	heap.Init(&h)
 	return Heap{nodes: h, k: k}
 }
 
 func (h *Heap) add(val node) {
-	if h.k > uint32(len(h.nodes)) {
+	if h.k > uint64(len(h.nodes)) {
 		heap.Push(&h.nodes, val)
 	} else if val.count > h.nodes[0].count {
 		heap.Push(&h.nodes, val)
