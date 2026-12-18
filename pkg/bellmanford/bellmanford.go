@@ -29,7 +29,7 @@ func (g *Graph) AddOrUpdateEdge(src string, dst string, weight float64) {
 	for i, e := range g.edges {
 		// update existing edge
 		if e.src == src && e.dst == dst && e.weight != weight {
-			g.edges = slices.Replace(g.edges, i, i, Edge{src, dst, weight})
+			g.edges[i].weight = weight
 			return
 		}
 
@@ -56,6 +56,10 @@ func (g *Graph) AddOrUpdateEdge(src string, dst string, weight float64) {
 func (g *Graph) BellmanFord(src string, dst string) ([]string, error) {
 	if !slices.Contains(g.vertices, src) {
 		return nil, fmt.Errorf("invalid source vertex: %v", src)
+	}
+
+	if !slices.Contains(g.vertices, dst) {
+		return nil, fmt.Errorf("invalid destination vertex: %v", dst)
 	}
 
 	dist := make(map[string]float64, len(g.vertices))

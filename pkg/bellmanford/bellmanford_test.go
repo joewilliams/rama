@@ -58,3 +58,21 @@ func BenchmarkAll(b *testing.B) {
 		assert.NoError(b, err)
 	}
 }
+
+func TestUpdateEdgeWeight(t *testing.T) {
+	g := NewGraph()
+	g.AddOrUpdateEdge("a", "b", -1)
+	g.AddOrUpdateEdge("b", "c", 2)
+	g.AddOrUpdateEdge("c", "d", 4)
+	g.AddOrUpdateEdge("d", "e", -1)
+	g.AddOrUpdateEdge("a", "c", 1)
+	g.AddOrUpdateEdge("b", "d", 2)
+	g.AddOrUpdateEdge("c", "e", -1)
+
+	g.AddOrUpdateEdge("a", "b", 10) // raise an existing edge's weight
+	path, err := g.BellmanFord("a", "e")
+
+	assert.NoError(t, err)
+	assert.Equal(t, []string{"a", "c", "e"}, path)
+	assert.Len(t, g.edges, 7)
+}
