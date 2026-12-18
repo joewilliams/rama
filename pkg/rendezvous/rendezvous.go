@@ -7,7 +7,6 @@ import (
 	"net/netip"
 
 	"github.com/joewilliams/rama/pkg/util"
-	"github.com/zeebo/xxh3"
 )
 
 const multiple = 100
@@ -112,5 +111,5 @@ func (t *Table) generateTable() {
 }
 
 func (t *Table) xxhash(data []byte) uint64 {
-	return xxh3.HashSeed(data, t.key)
+	return util.XXHash(data, t.key)
 }
