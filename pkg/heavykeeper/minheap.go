@@ -4,8 +4,7 @@ import (
 	"bytes"
 	"container/heap"
 	"net/netip"
-
-	"golang.org/x/exp/slices"
+	"slices"
 )
 
 type Heap struct {
