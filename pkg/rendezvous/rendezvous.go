@@ -6,6 +6,7 @@ import (
 	"math/rand/v2"
 	"net/netip"
 
+	"github.com/joewilliams/rama/pkg/util"
 	"github.com/zeebo/xxh3"
 )
 
@@ -24,7 +25,7 @@ type Table struct {
 }
 
 func New(key uint64, membersList []netip.Addr) (Table, error) {
-	return NewWithTableSize(key, nextPowerOf2(uint64(len(membersList)*multiple)), membersList)
+	return NewWithTableSize(key, util.NextPowerOf2(uint64(len(membersList)*multiple)), membersList)
 }
 
 func NewWithTableSize(key uint64, size uint64, membersList []netip.Addr) (Table, error) {
@@ -112,21 +113,4 @@ func (t *Table) generateTable() {
 
 func (t *Table) xxhash(data []byte) uint64 {
 	return xxh3.HashSeed(data, t.key)
-}
-
-func nextPowerOf2(n uint64) uint64 {
-	if n == 0 {
-		return 1
-	}
-	if n > 1<<63 {
-		return 1 << 63
-	}
-	n--
-	n |= n >> 1
-	n |= n >> 2
-	n |= n >> 4
-	n |= n >> 8
-	n |= n >> 16
-	n |= n >> 32
-	return n + 1
 }

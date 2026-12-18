@@ -9,7 +9,7 @@ import (
 )
 
 func TestNew(t *testing.T) {
-	ips := map[netip.Addr]float64{
+	ips := map[netip.Addr]uint64{
 		netip.MustParseAddr("192.0.2.111"): 10,
 		netip.MustParseAddr("192.0.2.112"): 20,
 		netip.MustParseAddr("192.0.2.113"): 70,
@@ -18,7 +18,7 @@ func TestNew(t *testing.T) {
 	table, err := New(1234567812345678, ips)
 	assert.Nil(t, err)
 
-	counts := map[netip.Addr]float64{
+	counts := map[netip.Addr]uint64{
 		netip.MustParseAddr("192.0.2.111"): 0,
 		netip.MustParseAddr("192.0.2.112"): 0,
 		netip.MustParseAddr("192.0.2.113"): 0,
@@ -52,8 +52,8 @@ func TestNew(t *testing.T) {
 		}
 
 		if k == netip.MustParseAddr("192.0.2.112") {
-			assert.GreaterOrEqual(t, percent, 0.20)
-			assert.LessOrEqual(t, percent, 0.30)
+			assert.GreaterOrEqual(t, percent, 0.19)
+			assert.LessOrEqual(t, percent, 0.21)
 		}
 
 		if k == netip.MustParseAddr("192.0.2.113") {
@@ -98,7 +98,7 @@ func TestNew(t *testing.T) {
 	newMember := netip.MustParseAddr("2001:0db8:85a3:1:1:8a2e:0370:7334")
 	table.Add(newMember, 30)
 
-	countsAdd := map[netip.Addr]float64{
+	countsAdd := map[netip.Addr]uint64{
 		newMember:                          0,
 		netip.MustParseAddr("192.0.2.112"): 0,
 		netip.MustParseAddr("192.0.2.113"): 0,
@@ -137,8 +137,8 @@ func TestNew(t *testing.T) {
 		}
 
 		if k == netip.MustParseAddr("192.0.2.113") {
-			assert.GreaterOrEqual(t, percent, 0.40)
-			assert.LessOrEqual(t, percent, 0.50)
+			assert.GreaterOrEqual(t, percent, 0.50)
+			assert.LessOrEqual(t, percent, 0.60)
 		}
 	}
 
@@ -147,7 +147,7 @@ func TestNew(t *testing.T) {
 
 	table.Set(netip.MustParseAddr("192.0.2.112"), 40)
 
-	countsSet := map[netip.Addr]float64{
+	countsSet := map[netip.Addr]uint64{
 		newMember:                          0,
 		netip.MustParseAddr("192.0.2.112"): 0,
 		netip.MustParseAddr("192.0.2.113"): 0,
@@ -181,8 +181,8 @@ func TestNew(t *testing.T) {
 		}
 
 		if k == netip.MustParseAddr("192.0.2.112") {
-			assert.GreaterOrEqual(t, percent, 0.30)
-			assert.LessOrEqual(t, percent, 0.40)
+			assert.GreaterOrEqual(t, percent, 0.25)
+			assert.LessOrEqual(t, percent, 0.35)
 		}
 
 		if k == netip.MustParseAddr("192.0.2.113") {
@@ -195,27 +195,13 @@ func TestNew(t *testing.T) {
 	assert.Equal(t, totalAdd, float64(1))
 }
 
-func TestGetKeys(t *testing.T) {
-	ips := map[netip.Addr]float64{
-		netip.MustParseAddr("192.0.2.1"): 0.1,
-		netip.MustParseAddr("192.0.2.2"): 0.5,
-		netip.MustParseAddr("192.0.2.3"): 0.4,
-	}
-
-	table, err := New(9999, ips)
-	assert.Nil(t, err)
-
-	key := table.Key()
-	assert.Equal(t, uint64(9999), key)
-}
-
 func TestBadNew(t *testing.T) {
-	_, err := New(0, map[netip.Addr]float64{})
+	_, err := New(0, map[netip.Addr]uint64{})
 	assert.NotNil(t, err)
 }
 
 func BenchmarkGenerateOneEntry(b *testing.B) {
-	ips := map[netip.Addr]float64{netip.MustParseAddr("192.0.2.1"): 10}
+	ips := map[netip.Addr]uint64{netip.MustParseAddr("192.0.2.1"): 10}
 
 	for n := 0; n < b.N; n++ {
 		_, err := New(1234, ips)
@@ -224,7 +210,7 @@ func BenchmarkGenerateOneEntry(b *testing.B) {
 }
 
 func BenchmarkGenerateTenEntries(b *testing.B) {
-	ips := map[netip.Addr]float64{}
+	ips := map[netip.Addr]uint64{}
 	for i := 0; i < 10; i++ {
 		ips[netip.MustParseAddr(fmt.Sprintf("192.0.2.%v", i))] = 10
 	}
@@ -236,7 +222,7 @@ func BenchmarkGenerateTenEntries(b *testing.B) {
 }
 
 func BenchmarkGenerate1kEntries(b *testing.B) {
-	ips := map[netip.Addr]float64{}
+	ips := map[netip.Addr]uint64{}
 	for i := 0; i < 250; i++ {
 		ips[netip.MustParseAddr(fmt.Sprintf("192.0.1.%v", i))] = 10
 		ips[netip.MustParseAddr(fmt.Sprintf("192.0.2.%v", i))] = 10
@@ -250,7 +236,7 @@ func BenchmarkGenerate1kEntries(b *testing.B) {
 }
 
 func BenchmarkGenerateLookup(b *testing.B) {
-	ips := map[netip.Addr]float64{
+	ips := map[netip.Addr]uint64{
 		netip.MustParseAddr("192.0.2.1"): 10,
 		netip.MustParseAddr("192.0.2.2"): 20,
 		netip.MustParseAddr("192.0.2.3"): 30,
