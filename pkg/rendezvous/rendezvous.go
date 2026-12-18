@@ -9,10 +9,7 @@ import (
 	"github.com/zeebo/xxh3"
 )
 
-const (
-	// number of table entries * 100 == table size
-	multiple = 100
-)
+const multiple = 100
 
 type member struct {
 	addr  netip.Addr
@@ -22,15 +19,19 @@ type member struct {
 type Table struct {
 	members []member
 	table   []netip.Addr
-	size    uint32
+	size    uint64
 	key     uint64
 }
 
 func New(key uint64, membersList []netip.Addr) (Table, error) {
-	return NewWithTableSize(key, uint32(len(membersList)*int(multiple)), membersList)
+	return NewWithTableSize(key, nextPowerOf2(uint64(len(membersList)*multiple)), membersList)
 }
 
-func NewWithTableSize(key uint64, size uint32, membersList []netip.Addr) (Table, error) {
+func NewWithTableSize(key uint64, size uint64, membersList []netip.Addr) (Table, error) {
+	if size == 0 {
+		return Table{}, fmt.Errorf("size is zero")
+	}
+
 	if len(membersList) < 1 {
 		return Table{}, fmt.Errorf("too few members: %v", len(membersList))
 	}
@@ -81,14 +82,14 @@ func (t *Table) Delete(addr netip.Addr) {
 
 func (t *Table) generateTable() {
 	table := make([]netip.Addr, t.size)
-	bI := make([]byte, 4)
+	bI := make([]byte, 8)
 	data := make([]byte, 0, 20) // 16+4 enough for v6 addr + bI
 
-	for i := uint32(0); i < t.size; i++ {
+	for i := uint64(0); i < t.size; i++ {
 		var highScore uint64
 		var highMember netip.Addr
 
-		binary.LittleEndian.PutUint32(bI, i)
+		binary.LittleEndian.PutUint64(bI, i)
 
 		for _, member := range t.members {
 			// hash the entry plus the table row index
@@ -111,4 +112,21 @@ func (t *Table) generateTable() {
 
 func (t *Table) xxhash(data []byte) uint64 {
 	return xxh3.HashSeed(data, t.key)
+}
+
+func nextPowerOf2(n uint64) uint64 {
+	if n == 0 {
+		return 1
+	}
+	if n > 1<<63 {
+		return 1 << 63
+	}
+	n--
+	n |= n >> 1
+	n |= n >> 2
+	n |= n >> 4
+	n |= n >> 8
+	n |= n >> 16
+	n |= n >> 32
+	return n + 1
 }
