@@ -15,8 +15,13 @@ type TopK struct {
 	depth   uint32
 	decay   float64
 	seed    uint64
-	buckets []nodes
+	buckets [][]bucket
 	minHeap Heap
+}
+
+type bucket struct {
+	count       uint64
+	fingerprint uint64
 }
 
 type node struct {
@@ -37,9 +42,9 @@ func NewWtihSeed(k uint32, width uint64, depth uint32, decay float64, seed uint6
 		seed = rand.Uint64()
 	}
 
-	buckets := make([]nodes, depth)
+	buckets := make([][]bucket, depth)
 	for i := range buckets {
-		buckets[i] = make(nodes, width)
+		buckets[i] = make([]bucket, width)
 	}
 
 	t := TopK{

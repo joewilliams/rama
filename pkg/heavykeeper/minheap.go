@@ -63,7 +63,8 @@ func (h *Heap) findByBytes(data []byte) (int, bool) {
 }
 
 func (h *Heap) sort() nodes {
-	slices.SortFunc(h.nodes, func(a node, b node) int {
+	sorted := slices.Clone(h.nodes)
+	slices.SortFunc(sorted, func(a node, b node) int {
 		switch a.count > b.count { // using > to get reverse order
 		case true:
 			return -1
@@ -73,7 +74,7 @@ func (h *Heap) sort() nodes {
 			return 0
 		}
 	})
-	return h.nodes
+	return sorted
 }
 
 // heap interface
