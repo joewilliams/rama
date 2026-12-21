@@ -12,8 +12,7 @@ import (
 // * https://arxiv.org/abs/2010.02116
 
 const (
-	min   = 5 // min helps accuracy at low values
-	alpha = 0.05
+	alpha = 0.01
 )
 
 type Unsigned interface {
@@ -31,7 +30,7 @@ func New[T Unsigned]() Counter[T] {
 }
 
 func (c *Counter[T]) Get() uint64 {
-	if c.x <= T(min) {
+	if c.x <= T(unsafe.Sizeof(c.x)*8) {
 		return uint64(c.x)
 	}
 
@@ -39,15 +38,15 @@ func (c *Counter[T]) Get() uint64 {
 }
 
 func (c *Counter[T]) Inc() {
-	if c.x < T(min) {
-		c.x++
-		return
-	}
-
 	// maybe one day:
 	// https://github.com/golang/go/issues/29982
 	// https://github.com/golang/go/issues/40168
 	bits := unsafe.Sizeof(c.x) * 8
+
+	if c.x < T(bits) {
+		c.x++
+		return
+	}
 
 	// uniformly random float: https://github.com/golang/go/issues/12290
 	uniformRand := float64(rand.Int63()>>10) * (1.0 / 9007199254740992.0)

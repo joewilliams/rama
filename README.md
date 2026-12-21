@@ -101,7 +101,7 @@ Profiling and performance observations:
 
 ### Morris+ Counter
 
-[The Morris counter](https://dl.acm.org/doi/abs/10.1145/359619.359627) is an old technique to count to a large number in a small amount of memory. The basic idea is increment the counter randomly 50% of the time and then multiply it by 2 on retrieval to get something close to the real count stored in a smaller number type. There was an improvement made in 2020 by [Nelson](https://arxiv.org/abs/2010.02116). The implementation here is my interpretation of the latter *Morris+* counter. It has a minimum value that makes the counter deterministic to improve accuracy at low values. There are some interesting details in this [post](https://alexkassil.github.io/2020/12/11/Counting-with-less-Bits.html) and one for [Redis](https://github.com/redis/redis/issues/7943).
+[The Morris counter](https://dl.acm.org/doi/abs/10.1145/359619.359627) is an old technique to count to a large number in a small amount of memory. The basic idea is increment the counter randomly 50% of the time and then multiply it by 2 on retrieval to get something close to the real count stored in a smaller number type. There was an improvement made in 2020 by [Nelson](https://arxiv.org/abs/2010.02116). The implementation here is my interpretation of the latter *Morris+* counter. It has a minimum value based on the counter type that makes the counter deterministic to improve accuracy at low values. There are some interesting additional details in this [post](https://alexkassil.github.io/2020/12/11/Counting-with-less-Bits.html) and a [Redis issue](https://github.com/redis/redis/issues/7943).
 
 Other details:
 * Uses generics to support uint8, uint16 and uint32 counters that all output to uint64
