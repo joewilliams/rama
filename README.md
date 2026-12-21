@@ -101,17 +101,26 @@ Profiling and performance observations:
 
 ### Morris+ Counter
 
-[The Morris counter](https://dl.acm.org/doi/abs/10.1145/359619.359627) is an old technique to count to a large number in a small amount of memory. There was an improvement made in 2020 by [Nelson](https://arxiv.org/abs/2010.02116). The implementation here is my interpretation of the latter *Morris+* counter. It includes an adjustable alpha value to tune the probalistic counting, typically a small number like 0.01. Using 1 degrades the counter to be a normal Morris counter. It also has a minimum value to makes the counter deterministic to improve accuracy at low values. There are some interesting details in this [post](https://alexkassil.github.io/2020/12/11/Counting-with-less-Bits.html) and one for [Redis](https://github.com/redis/redis/issues/7943).
+[The Morris counter](https://dl.acm.org/doi/abs/10.1145/359619.359627) is an old technique to count to a large number in a small amount of memory. The basic idea is increment the counter randomly 50% of the time and then multiply it by 2 on retrieval to get something close to the real count stored in a smaller number type. There was an improvement made in 2020 by [Nelson](https://arxiv.org/abs/2010.02116). The implementation here is my interpretation of the latter *Morris+* counter. It has a minimum value that makes the counter deterministic to improve accuracy at low values. There are some interesting details in this [post](https://alexkassil.github.io/2020/12/11/Counting-with-less-Bits.html) and one for [Redis](https://github.com/redis/redis/issues/7943).
 
 Other details:
 * Uses generics to support uint8, uint16 and uint32 counters that all output to uint64
 * Uses `unsafe.SizeOf` to work around lack of size constants for uints https://github.com/golang/go/issues/40168
 * Yet again hacks around golang's lack of a uniformly random float https://github.com/golang/go/issues/12290
+* The alpha value is a const to save space for each counter instance i.e. a large number stored as a uint8. Adjusting this value to 1 degrades Morris+ to the original Morris counter
+
+```
+	cnt := New[uint8]()
+	cnt.Inc()
+	cnt.Get()
+```
 
 #### To Do
 * Enhancing Peak Network Traffic Prediction via Time-Series Decomposition https://arxiv.org/pdf/2303.13529.pdf
 * WDHT http://archive.cone.informatik.uni-freiburg.de/pubs/WDHT.pdf (not available over HTTPS)
-* SIEVE: an Efficient Turn-Key Eviction Algorithm for Web Caches https://cachemon.github.io/SIEVE-website/blog/2023/12/17/sieve-is-simpler-than-lru
+* SIEVE: an Efficient Turn-Key Eviction Algorithm for Web Caches
+  * https://cachemon.github.io/SIEVE-website/blog/2023/12/17/sieve-is-simpler-than-lru
+  * https://brooker.co.za/blog/2023/12/15/sieve.html
 * SSSP with negative weights:
   * https://anonymous.4open.science/r/negative-weight-shortest-path/README.md
   * https://arxiv.org/abs/2203.03456
