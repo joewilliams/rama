@@ -39,9 +39,6 @@ func (c *Counter[T]) Get() uint64 {
 }
 
 func (c *Counter[T]) Inc() {
-	// maybe one day:
-	// https://github.com/golang/go/issues/29982
-	// https://github.com/golang/go/issues/40168
 	bits := size(c.x)
 
 	if c.x < T(bits) {
@@ -59,6 +56,10 @@ func (c *Counter[T]) Inc() {
 func (c *Counter[T]) Reset() {
 	c.x = 0
 }
+
+// maybe one day:
+// https://github.com/golang/go/issues/29982
+// https://github.com/golang/go/issues/40168
 
 const (
 	BitsUint8  = 8
