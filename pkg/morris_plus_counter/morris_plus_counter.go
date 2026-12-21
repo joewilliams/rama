@@ -38,7 +38,7 @@ func (c *Counter[T]) Get() uint64 {
 	return uint64(1 / float64(alpha) * (math.Pow(1+float64(alpha), float64(c.x)) - 1))
 }
 
-func (c *Counter[T]) Inc() error {
+func (c *Counter[T]) Inc() {
 	// maybe one day:
 	// https://github.com/golang/go/issues/29982
 	// https://github.com/golang/go/issues/40168
@@ -46,7 +46,6 @@ func (c *Counter[T]) Inc() error {
 
 	if c.x < T(bits) {
 		c.x++
-		return nil
 	}
 
 	// uniformly random float: https://github.com/golang/go/issues/12290
@@ -55,8 +54,6 @@ func (c *Counter[T]) Inc() error {
 	if c.x < T(2>>bits)-1 && uniformRand < 1/math.Pow(1+float64(alpha), float64(c.x)) {
 		c.x++
 	}
-
-	return nil
 }
 
 func (c *Counter[T]) Reset() {
