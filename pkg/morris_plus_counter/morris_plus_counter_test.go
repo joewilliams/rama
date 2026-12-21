@@ -7,7 +7,7 @@ import (
 )
 
 func TestNew(t *testing.T) {
-	cnt := New[uint8](0.05)
+	cnt := New[uint8]()
 
 	for i := 0; i <= 1000; i++ {
 		cnt.Inc()
