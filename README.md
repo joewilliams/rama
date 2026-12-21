@@ -105,7 +105,7 @@ Profiling and performance observations:
 
 Other details:
 * Uses generics to support uint8, uint16 and uint32 counters that all output to uint64
-* Uses `unsafe.SizeOf` to work around lack of size constants for uints https://github.com/golang/go/issues/40168
+* Uses a custom "size" function to work around lack of size constants for uints https://github.com/golang/go/issues/40168
 * Yet again hacks around golang's lack of a uniformly random float https://github.com/golang/go/issues/12290
 * The alpha value is a const to save space for each counter instance i.e. a large number stored as a uint8. Adjusting this value to 1 degrades Morris+ to the original Morris counter
 
