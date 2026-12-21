@@ -107,7 +107,6 @@ Other details:
 * Uses generics to support uint8, uint16 and uint32 counters that all output to uint64
 * Uses `unsafe.SizeOf` to work around lack of size constants for uints https://github.com/golang/go/issues/40168
 * Yet again hacks around golang's lack of a uniformly random float https://github.com/golang/go/issues/12290
-*
 
 #### To Do
 * Enhancing Peak Network Traffic Prediction via Time-Series Decomposition https://arxiv.org/pdf/2303.13529.pdf
