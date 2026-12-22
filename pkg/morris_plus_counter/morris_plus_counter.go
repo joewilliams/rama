@@ -73,7 +73,9 @@ func size[T Unsigned](x T) int {
 		return BitsUint8
 	case uint16:
 		return BitsUint16
-	default:
+	case uint32:
 		return BitsUint32
+	default:
+		return BitsUint8
 	}
 }
